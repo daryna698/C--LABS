@@ -1,0 +1,47 @@
+﻿<Page x:Class="CourseWorkManager.Views.Pages.AdminSettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="Налаштування">
+
+    <Grid Margin="30">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <materialDesign:Card Grid.Column="0" Margin="0,0,15,0" Padding="20" VerticalAlignment="Top">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <materialDesign:PackIcon Kind="Database" Width="30" Height="30" Foreground="Gray"/>
+                    <TextBlock Text="База Даних" FontSize="20" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Button Content="💾 Створити Бекап" Click="Button_Backup_Click" Margin="0,0,0,15"/>
+
+                <Button Content="♻️ Відновити" Click="Button_Restore_Click" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="Red" Foreground="Red"/>
+
+                <TextBlock Text="* Відновлення доступне лише через SQL Management Studio" FontSize="10" Foreground="Gray" Margin="0,5,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <materialDesign:Card Grid.Column="1" Margin="15,0,0,0" Padding="20" VerticalAlignment="Top">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <materialDesign:PackIcon Kind="FileDocumentMultiple" Width="30" Height="30" Foreground="Gray"/>
+                    <TextBlock Text="Звітність" FontSize="20" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock Text="Сформувати офіційну відомість успішності студентів у форматі PDF для друку." 
+                           TextWrapping="Wrap" Margin="0,0,0,20" Foreground="Gray"/>
+
+                <Button Content="🖨️ ЗАВАНТАЖИТИ ЗВІТ (PDF)" 
+        Click="Button_Report_Click"
+        Height="50"
+        Style="{StaticResource MaterialDesignRaisedButton}"
+        Background="#BF7A30" 
+        Foreground="White"/>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</Page>

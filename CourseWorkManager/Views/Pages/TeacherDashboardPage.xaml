@@ -1,0 +1,65 @@
+﻿<Page x:Class="CourseWorkManager.Views.Pages.TeacherDashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="Аналітика">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,20">
+            <materialDesign:Card Padding="10" Margin="0,0,10,0" Background="#E3F2FD">
+                <StackPanel>
+                    <TextBlock Text="Взяли теми" Foreground="Gray"/>
+                    <TextBlock x:Name="TxtTotal" Text="0" FontSize="30" FontWeight="Bold" Foreground="#1565C0"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card Padding="10" Margin="0,0,10,0" Background="#E8F5E9">
+                <StackPanel>
+                    <TextBlock Text="Здали роботи" Foreground="Gray"/>
+                    <TextBlock x:Name="TxtSubmitted" Text="0" FontSize="30" FontWeight="Bold" Foreground="#2E7D32"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card Padding="10" Margin="0,0,10,0" Background="#FFF8E1">
+                <StackPanel>
+                    <TextBlock Text="Вже оцінено" Foreground="Gray"/>
+                    <TextBlock x:Name="TxtGraded" Text="0" FontSize="30" FontWeight="Bold" Foreground="#F9A825"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <materialDesign:Card Padding="10" Background="#F5F2EE">
+                <StackPanel>
+                    <TextBlock Text="Боржники / Не здали" Foreground="Gray"/>
+                    <TextBlock x:Name="TxtDebtors" Text="0" FontSize="30" FontWeight="Bold" Foreground="#C62828"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </UniformGrid>
+
+        <GroupBox Header="Загальний журнал успішності" Grid.Row="1">
+            <DataGrid x:Name="StatsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      materialDesign:DataGridAssist.CellPadding="8">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding StudentName}" Header="Студент" Width="2*"/>
+                    <DataGridTextColumn Binding="{Binding TopicTitle}" Header="Тема" Width="2*"/>
+
+                    <DataGridTemplateColumn Header="Стан здачі">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding SubmissionStatus}" 
+                                           Foreground="{Binding StatusColor}" 
+                                           FontWeight="Bold"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Binding="{Binding GradeDisplay}" Header="Оцінка"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</Page>

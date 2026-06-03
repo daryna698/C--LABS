@@ -1,0 +1,33 @@
+﻿<Window x:Class="CourseWorkManager.Views.AddTopicWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Робота з темою" Height="500" Width="600"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock x:Name="TxtHeader" Text="Створення теми курсової" FontSize="24" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+            <TextBox x:Name="txtTitle" materialDesign:HintAssist.Hint="Назва теми" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,20"/>
+
+            <TextBox x:Name="txtDescription" materialDesign:HintAssist.Hint="Опис та вимоги (Enter для нового рядка)" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                     Height="100" TextWrapping="Wrap" AcceptsReturn="True" 
+                     VerticalScrollBarVisibility="Auto" Margin="0,0,0,20"/>
+
+            <DatePicker x:Name="dpDeadline" materialDesign:HintAssist.Hint="Дата здачі (Дедлайн)" 
+                        Margin="0,0,0,30" Width="200" HorizontalAlignment="Left"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Скасувати" Click="Button_Cancel_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,10,0"/>
+
+                <Button x:Name="BtnSave" Content="Створити тему" Click="Button_Create_Click" Background="#291C0E"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

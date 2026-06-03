@@ -1,0 +1,59 @@
+﻿<Window x:Class="CourseWorkManager.Views.TeacherWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Кабінет Викладача" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#0F2A1D" CornerRadius="0,40,40,0">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="20">
+                    <materialDesign:PackIcon Kind="HumanMaleBoard" Foreground="#EDE7DD" Width="40" Height="40"/>
+                    <TextBlock Text="TEACHER" Foreground="#EDE7DD" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <ListBox x:Name="MenuListBox" SelectionChanged="MenuListBox_SelectionChanged" Background="Transparent" BorderBrush="{x:Null}">
+
+                    <ListBoxItem Height="50" Foreground="#EDE7DD" IsSelected="True" Tag="MyTopics">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="BookEducation" Width="25" Height="25" Margin="10"/>
+                            <TextBlock Text="Мої Теми" VerticalAlignment="Center" Margin="10,0"/>
+                        </StackPanel>
+                    </ListBoxItem>
+
+                    <ListBoxItem Height="50" Foreground="#EDE7DD" Tag="Review">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="FileDocumentCheck" Width="25" Height="25" Margin="10"/>
+                            <TextBlock Text="Перевірка робіт" VerticalAlignment="Center" Margin="10,0"/>
+                        </StackPanel>
+                    </ListBoxItem>
+
+                    <ListBoxItem Height="50" Foreground="#EDE7DD" Tag="Dashboard">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ViewDashboard" Width="25" Height="25" Margin="10"/>
+                            <TextBlock Text="Статистика (Журнал)" VerticalAlignment="Center" Margin="10,0"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    
+                    <ListBoxItem Height="50" Foreground="Red"  Tag="Logout">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Logout" Width="25" Height="25" Margin="10"/>
+                            <TextBlock Text="Вихід" VerticalAlignment="Center" Margin="10,0"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <Frame Grid.Column="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
