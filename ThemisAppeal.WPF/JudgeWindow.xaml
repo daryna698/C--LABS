@@ -1,0 +1,168 @@
+﻿<Window x:Class="ThemisAppeal.WPF.JudgeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Кабінет Судді - Themis Appeal" Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen" Background="#F8F9FA">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#2C3E50">
+            <StackPanel Margin="20">
+                <Border Width="80" Height="80" CornerRadius="40" Background="White" Margin="0,0,0,15" HorizontalAlignment="Center">
+                    <TextBlock Text="⚖️" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock x:Name="txtJudgeName" Text="Суддя Вербицький" Foreground="White" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                <TextBlock x:Name="txtCurrentDate" Text="17 грудня 2025" Foreground="#BDC3C7" FontSize="12" HorizontalAlignment="Center" Margin="0,5,0,30"/>
+
+                <TextBlock Text="НАВІГАЦІЯ" Foreground="#7F8C8D" FontSize="12" Margin="10,0,0,10"/>
+
+                <Button Content="📂 Мої Справи" Background="#34495E" Foreground="White" Height="45" Margin="0,5" BorderThickness="0" HorizontalContentAlignment="Left" Padding="15,0"/>
+                <Button Content="💰 Фінансовий звіт" Click="btnFinance_Click" Background="Transparent" Foreground="White" Height="45" Margin="0,5" BorderThickness="0" HorizontalContentAlignment="Left" Padding="15,0"/>
+                <Button Content="📅 Календар" Background="Transparent" Foreground="White" Height="45" Margin="0,5" BorderThickness="0" HorizontalContentAlignment="Left" Padding="15,0"/>
+
+                <Separator Background="#7F8C8D" Margin="0,30"/>
+                <Button Content="Вихід" Click="btnExit_Click" Background="#C0392B" Foreground="White" Height="40" BorderThickness="0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="10" ShadowDepth="3" Direction="270" Opacity="0.5"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="НАРАХОВАНА ЗАРПЛАТА" FontSize="12" Foreground="#95A5A6" FontWeight="Bold"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="₴" FontSize="20" Foreground="#27AE60" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBlock x:Name="txtSalary" Text="45 500" FontSize="32" FontWeight="Bold" Foreground="#2C3E50"/>
+                        </StackPanel>
+                        <TextBlock Text="+ ₴1200 за останню справу" FontSize="11" Foreground="#27AE60" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="20" Margin="10,0,10,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="10" ShadowDepth="3" Direction="270" Opacity="0.5"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="АКТИВНІ СПРАВИ" FontSize="12" Foreground="#95A5A6" FontWeight="Bold"/>
+                        <TextBlock x:Name="txtHearingsCount" Text="12" FontSize="32" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,0"/>
+                        <TextBlock Text="Потребують уваги" FontSize="11" Foreground="#E67E22" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Background="White" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="10" ShadowDepth="3" Direction="270" Opacity="0.5"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="СПЛАЧЕНО ЗБОРІВ" FontSize="12" Foreground="#95A5A6" FontWeight="Bold"/>
+                        <TextBlock Text="₴ 124,300" FontSize="32" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,0"/>
+                        <TextBlock Text="До бюджету за місяць" FontSize="11" Foreground="Gray" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="350"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="White" CornerRadius="10" Margin="0,0,15,0" Padding="10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Список справ" FontWeight="Bold" Margin="10" FontSize="16"/>
+
+                        <ListBox x:Name="MyCasesList" Grid.Row="1" BorderThickness="0" SelectionChanged="MyCasesList_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="10" Margin="0,0,0,5" CornerRadius="5" Background="#F4F6F9">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding CaseNumber}" FontWeight="Bold" Foreground="#2980B9"/>
+                                                <TextBlock Text="{Binding Status}" HorizontalAlignment="Right" FontSize="10" Foreground="Gray"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding RegistrationDate, StringFormat='dd.MM.yyyy'}" FontSize="12" Foreground="Gray"/>
+                                            <TextBlock Text="{Binding CourtFee, StringFormat='Збір: {0} грн'}" FontSize="11" Foreground="#27AE60" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="20">
+                    <Grid>
+                        <StackPanel x:Name="txtPlaceholder" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="⬅ Оберіть справу" FontSize="18" Foreground="#BDC3C7"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="CaseDetailsPanel" Visibility="Hidden">
+                            <DockPanel LastChildFill="False" Margin="0,0,0,20">
+                                <TextBlock x:Name="lblCaseNumber" Text="Справа № ..." FontSize="24" FontWeight="Bold" Foreground="#2C3E50"/>
+
+                                <Border DockPanel.Dock="Right" Background="#3498DB" CornerRadius="5" Padding="10,5">
+                                    <Label x:Name="lblStatusBadge" Content="Processing" Foreground="White" FontSize="12" Padding="0"/>
+                                </Border>
+                            </DockPanel>
+
+                            <Border Background="#E8F8F5" CornerRadius="8" Padding="15" Margin="0,0,0,20" BorderBrush="#2ECC71" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel Margin="0,0,40,0">
+                                        <TextBlock Text="💰 СУМА ПОЗОВУ:" FontSize="10" Foreground="Gray" FontWeight="Bold"/>
+                                        <TextBlock x:Name="lblClaimAmount" Text="1 500 000 грн" FontSize="18" FontWeight="Bold" Foreground="#2C3E50"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="🏛 СУДОВИЙ ЗБІР:" FontSize="10" Foreground="Gray" FontWeight="Bold"/>
+                                        <TextBlock x:Name="lblCourtFee" Text="22 500 грн" FontSize="18" FontWeight="Bold" Foreground="#27AE60"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="Суть справи:" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="lblDescription" Text="..." TextWrapping="Wrap" Foreground="#555" Margin="0,0,0,20"/>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                                <Button Content="📄 Матеріали" Click="btnViewMaterials_Click" Background="#3498DB" Foreground="White" Padding="20,10" Margin="0,0,10,0" BorderThickness="0">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="5"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                                <Button Content="⚖️ ВИНЕСТИ ВИРОК" Click="btnVerdict_Click" Background="#8E44AD" Foreground="White" Padding="20,10" FontWeight="Bold" BorderThickness="0">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="5"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

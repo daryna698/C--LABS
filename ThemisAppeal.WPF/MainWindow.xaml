@@ -1,0 +1,31 @@
+﻿<Window x:Class="ThemisAppeal.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Themis Appeal - Система управління судом" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#2C3E50">
+            <StackPanel Margin="10">
+                <TextBlock Text="THEMIS" Foreground="White" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,20,0,30"/>
+
+                <TextBlock x:Name="txtUserName" Text="Користувач" Foreground="#BDC3C7" FontSize="14" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <Button x:Name="btnDashboard" Content="🏠 Головна" Height="35" Margin="0,5" Background="Transparent" Foreground="White" BorderThickness="0" Click="btnDashboard_Click"/>
+                <Button x:Name="btnCases" Content="📂 Справи" Height="35" Margin="0,5" Background="Transparent" Foreground="White" BorderThickness="0" Click="btnCases_Click"/>
+                <Button x:Name="btnHearings" Content="⚖️ Засідання" Height="35" Margin="0,5" Background="Transparent" Foreground="White" BorderThickness="0" Click="btnHearings_Click"/>
+
+                <Separator Background="#7F8C8D" Margin="0,20"/>
+
+                <Button x:Name="btnLogout" Content="Вихід" Height="35" Background="#E74C3C" Foreground="White" BorderThickness="0" Click="btnLogout_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Frame Grid.Column="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

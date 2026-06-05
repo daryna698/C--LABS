@@ -1,0 +1,20 @@
+﻿<Window x:Class="ThemisAppeal.WPF.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Themis Appeal - Вхід" Height="300" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Ласкаво просимо до Themis" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Логін:"/>
+            <TextBox x:Name="txtLogin" Margin="0,5,0,10" Height="25"/>
+
+            <TextBlock Text="Пароль:"/>
+            <PasswordBox x:Name="txtPassword" Margin="0,5,0,20" Height="25"/>
+
+            <Button x:Name="btnLogin" Content="Увійти" Height="35" Click="btnLogin_Click"/>
+            <TextBlock x:Name="txtError" Foreground="Red" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>

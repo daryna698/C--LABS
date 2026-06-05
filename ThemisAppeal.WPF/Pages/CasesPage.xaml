@@ -1,0 +1,100 @@
+﻿<Page x:Class="ThemisAppeal.WPF.Pages.CasesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CasesPage" Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Реєстр судових справ" 
+                       FontSize="24" FontWeight="Bold" 
+                       Foreground="#2C3E50"/>
+
+            <Button Grid.Column="1" Content="+ Нова справа" 
+                    Width="120" Height="35" 
+                    Background="#27AE60" Foreground="White" FontWeight="Bold"
+                    Click="btnAdd_Click"/>
+        </Grid>
+
+        <Border Grid.Row="1" 
+                Background="White" 
+                CornerRadius="5" 
+                Padding="5" 
+                Margin="0,0,0,10"
+                BorderThickness="1" 
+                BorderBrush="#BDC3C7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="🔍 Пошук:" 
+                           VerticalAlignment="Center" 
+                           Foreground="Gray" 
+                           Margin="5,0,10,0"/>
+
+                <TextBox x:Name="txtSearch" 
+                         Grid.Column="1"
+                         BorderThickness="0"
+                         FontSize="14"
+                         Padding="2"
+                         TextChanged="txtSearch_TextChanged"/>
+            </Grid>
+        </Border>
+
+        <DataGrid x:Name="CasesGrid" 
+                  Grid.Row="2" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True" 
+                  BorderThickness="1" 
+                  BorderBrush="#BDC3C7"
+                  Background="White"
+                  CanUserAddRows="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер" Binding="{Binding CaseNumber}" Width="120" FontWeight="Bold"/>
+
+                <DataGridTextColumn Header="Суть справи" Binding="{Binding Description}" Width="*"/>
+
+                <DataGridTextColumn Header="Суддя" Binding="{Binding Judge.FullName}" Width="150"/>
+
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+
+                <DataGridTemplateColumn Header="Дії" Width="190">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                                <Button Content="📅" 
+                                        Click="btnSchedule_Click" 
+                                        ToolTip="Призначити засідання"
+                                        Margin="0,0,5,0" Padding="5,2" 
+                                        Background="#2ECC71" Foreground="White" FontWeight="Bold"/>
+
+                                <Button Content="Ред." Click="btnEdit_Click" Margin="0,0,5,0" Padding="5,2" Background="#3498DB" Foreground="White"/>
+
+                                <Button Content="Вид." Click="btnDelete_Click" Padding="5,2" Background="#E74C3C" Foreground="White"/>
+
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ThemisAppeal.Data\ThemisAppeal.Data.csproj" />
+    <ProjectReference Include="..\ThemisAppeal.Domain\ThemisAppeal.Domain.csproj" />
+    <ProjectReference Include="..\ThemisAppeal.FeeCalculator\ThemisAppeal.FeeCalculator.csproj" />
+    <ProjectReference Include="..\ThemisAppeal.Repositories\ThemisAppeal.Repositories.csproj" />
+    <ProjectReference Include="..\ThemisAppeal.Services\ThemisAppeal.Services.csproj" />
+  </ItemGroup>
+
+</Project>

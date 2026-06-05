@@ -1,0 +1,53 @@
+﻿<Window x:Class="ThemisAppeal.WPF.AddHearingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Нове засідання" Height="450" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Border Padding="20">
+        <StackPanel>
+            <TextBlock Text="Призначення засідання" FontSize="20" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Оберіть справу:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <ComboBox x:Name="cmbCases" DisplayMemberPath="CaseNumber" Height="30" Background="White"/>
+
+            <TextBlock Text="Оберіть залу суду:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <ComboBox x:Name="cmbCourtrooms" DisplayMemberPath="Name" Height="30" Background="White"/>
+
+            <TextBlock Text="Дата засідання:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <DatePicker x:Name="dpDate" Height="30" Background="White"/>
+
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Час (год:хв):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtTime" Height="30" Text="09:00" VerticalContentAlignment="Center" Padding="5"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Тривалість (хв):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtDuration" Height="30" Text="60" VerticalContentAlignment="Center" Padding="5"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock x:Name="txtError" Foreground="Red" TextWrapping="Wrap" Margin="0,15,0,0" Height="40"/>
+
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Content="Скасувати" Grid.Column="0" Height="35" Background="#95A5A6" Foreground="White" Click="btnCancel_Click"/>
+                <Button Content="Зберегти" Grid.Column="2" Height="35" Background="#27AE60" Foreground="White" Click="btnSave_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
