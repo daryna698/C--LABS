@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="ArtGallery.Models.Artwork">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAAAAgAEAAAAAAAIAAAIAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Artwork.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ArtGallery.Models.Exhibition">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAAAAAAAASgAAAAAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>Models\Exhibition.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ArtGallery.Models.Sale">
+    <Position X="4" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAFAAAA=</HashCode>
+      <FileName>Models\Sale.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ArtGallery.Models.VirtualTour">
+    <Position X="1.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAGAAAAAAAgAAAAAAAAAACAAAAAAAAAACAAAAAAAAA=</HashCode>
+      <FileName>Models\VirtualTour.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ArtGallery.Models.Visitor">
+    <Position X="3.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAAAACAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Visitor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
